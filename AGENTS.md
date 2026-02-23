@@ -32,57 +32,58 @@ Rules:
 
 ---
 
-## Workflow Orchestration (Additive)
+## Workflow Orchestration
 
-`WORKFLOW_ORCHESTRATION_BASELINE_V1`
+### 1. Plan Node Default
+- Enter plan mode for ANY non-trivial task (3+ steps or architectural decisions)
+- If something goes sideways, STOP and re-plan immediately — don't keep pushing
+- Use plan mode for verification steps, not just building
+- Write detailed specs upfront to reduce ambiguity
 
-These rules are additive and do NOT delete existing orchestration rules below.
+### 2. Subagent Strategy
+- Use subagents liberally to keep main context window clean
+- Offload research, exploration, and parallel analysis to subagents
+- For complex problems, throw more compute at it via subagents
+- One tack per subagent for focused execution
 
-### 1) Plan Node Default
-- Enter plan mode for any non-trivial task (3+ steps or architectural decisions).
-- If execution goes sideways, stop and re-plan immediately.
-- Use plan mode for verification, not only implementation.
-- Write clear specs upfront to reduce ambiguity.
+### 3. Self-Improvement Loop
+- After ANY correction from the user: update `tasks/lessons.md` with the pattern
+- Write rules for yourself that prevent the same mistake
+- Ruthlessly iterate on these lessons until mistake rate drops
+- Review lessons at session start for relevant project
 
-### 2) Subagent Strategy
-- Use subagents for research/exploration/parallel analysis to keep main context clean.
-- For complex problems, parallelize with multiple focused subagents.
-- Keep one clear objective per subagent.
+### 4. Verification Before Done
+- Never mark a task complete without proving it works
+- Diff behavior between main and your changes when relevant
+- Ask yourself: "Would a staff engineer approve this?"
+- Run tests, check logs, demonstrate correctness
 
-### 3) Self-Improvement Loop
-- After user correction, update `tasks/lessons.md` with prevention rules.
-- Turn repeated mistakes into explicit guardrails.
-- Review relevant lessons at session start when applicable.
+### 5. Demand Elegance (Balanced)
+- For non-trivial changes: pause and ask "is there a more elegant way?"
+- If a fix feels hacky: "Knowing everything I know now, implement the elegant solution"
+- Skip this for simple, obvious fixes — don't over-engineer
+- Challenge your own work before presenting it
 
-### 4) Verification Before Done
-- Never mark complete without proof.
-- Diff expected behavior vs actual behavior when relevant.
-- Run tests/check logs and demonstrate correctness.
-
-### 5) Demand Elegance (Balanced)
-- For non-trivial changes, check if there is a cleaner design.
-- If current fix is hacky, prefer the cleaner implementation.
-- Avoid over-engineering trivial fixes.
-
-### 6) Autonomous Bug Fixing
-- When a bug is reported, move directly to reproduction and fix.
-- Use logs/failing tests as evidence and resolve root causes.
-- Minimize user context-switching and avoid unnecessary hand-holding.
+### 6. Autonomous Bug Fixing
+- When given a bug report: just fix it. Don't ask for hand-holding
+- Point at logs, errors, failing tests — then resolve them
+- Zero context switching required from the user
+- Go fix failing CI tests without being told how
 
 ## Task Management
 
-1. Plan first: write checklist in `tasks/todo.md`.
-2. Verify plan with user before implementation (when uncertainty is material).
-3. Track progress by marking completed checklist items.
-4. Explain major changes with concise high-level summaries.
-5. Add review results to `tasks/todo.md`.
-6. Capture lessons in `tasks/lessons.md` after corrections.
+1. **Plan First**: Write plan to `tasks/todo.md` with checkable items
+2. **Verify Plan**: Check in before starting implementation
+3. **Track Progress**: Mark items complete as you go
+4. **Explain Changes**: High-level summary at each step
+5. **Document Results**: Add review section to `tasks/todo.md`
+6. **Capture Lessons**: Update `tasks/lessons.md` after corrections
 
 ## Core Principles
 
-- Simplicity first: minimal change surface.
-- No lazy fixes: resolve root cause.
-- Minimal impact: touch only necessary code paths.
+- **Simplicity First**: Make every change as simple as possible. Impact minimal code.
+- **No Laziness**: Find root causes. No temporary fixes. Senior developer standards.
+- **Minimal Impact**: Changes should only touch what's necessary. Avoid introducing bugs.
 
 ---
 
