@@ -87,6 +87,44 @@ Rules:
 
 ---
 
+## Design Department Tools
+
+### Nano Banana Pro — AI Image Generation (Google Gemini)
+
+Design agents have access to Nano Banana Pro for generating and editing images.
+
+**Generate an image:**
+```bash
+uv run /opt/homebrew/lib/node_modules/openclaw/skills/nano-banana-pro/scripts/generate_image.py \
+  --prompt "your image description" \
+  --filename "$(date +%Y-%m-%d-%H-%M-%S)-output.png" \
+  --resolution 1K
+```
+
+**Edit an existing image:**
+```bash
+uv run /opt/homebrew/lib/node_modules/openclaw/skills/nano-banana-pro/scripts/generate_image.py \
+  --prompt "edit instructions" \
+  --filename "$(date +%Y-%m-%d-%H-%M-%S)-output.png" \
+  -i "/path/to/input.png" \
+  --resolution 2K
+```
+
+**Combine multiple images:**
+```bash
+uv run /opt/homebrew/lib/node_modules/openclaw/skills/nano-banana-pro/scripts/generate_image.py \
+  --prompt "combine these into one scene" \
+  --filename "$(date +%Y-%m-%d-%H-%M-%S)-output.png" \
+  -i img1.png -i img2.png
+```
+
+- Resolutions: `1K` (default), `2K`, `4K`
+- `GEMINI_API_KEY` is pre-configured in the environment
+- Use timestamped filenames to avoid collisions
+- Save outputs to the project's `assets/` or `design/` directory
+
+---
+
 ## CEO Directive (`$` prefix)
 
 **Messages starting with `$` are Claw-Empire CEO Directives.**
