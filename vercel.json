@@ -1,0 +1,19 @@
+{
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "buildCommand": "pnpm build",
+  "rewrites": [
+    { "source": "/api/:path(.*)", "destination": "https://backend-production-7c144.up.railway.app/api/:path" },
+    { "source": "/ws", "destination": "https://backend-production-7c144.up.railway.app/ws" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
