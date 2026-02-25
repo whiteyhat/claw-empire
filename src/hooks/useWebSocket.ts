@@ -10,8 +10,9 @@ export function useWebSocket() {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
+    const wsBase = import.meta.env.VITE_WS_URL;
     const proto = location.protocol === "https:" ? "wss:" : "ws:";
-    const url = `${proto}//${location.host}/ws`;
+    const url = wsBase ? `${wsBase}/ws` : `${proto}//${location.host}/ws`;
     let alive = true;
     let ws: WebSocket;
     let reconnectTimer: ReturnType<typeof setTimeout>;

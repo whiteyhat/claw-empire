@@ -63,3 +63,4 @@ Thumbs.db
 
 # Playwright artifacts
 test-results/
+.vercel
